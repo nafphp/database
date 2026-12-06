@@ -40,6 +40,9 @@ The plugin lazily binds `PDO::class` to this same connection unless already boun
 MySQL uses native prepared statements by default. Connection failures have a generic message;
 inspect the previous exception only in protected diagnostics.
 
+For prepared queries inject `Naf\Database\Core\Connection` or call `Naf\Database\db()`.
+Both use the container's PDO binding. Keep `database()` nullable and preserve transaction ownership.
+
 ## Change it here
 
 [Database](src/Core/Database.php) owns connection construction; [bootstrap](bootstrap.php)
